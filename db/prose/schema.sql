@@ -1,0 +1,6 @@
+-- SCHEMA: prose
+
+-- DROP SCHEMA IF EXISTS prose ;
+
+CREATE SCHEMA IF NOT EXISTS prose
+    AUTHORIZATION postgres;

@@ -1,0 +1,14 @@
+[Unit]
+Description=Writing
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/www/writing
+Environment=NODE_ENV=production
+ExecStart=/usr/bin/npm start
+Restart=on-failure
+User=www-data
+
+[Install]
+WantedBy=multi-user.target

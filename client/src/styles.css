@@ -1,0 +1,847 @@
+/* Dark theme, after VS Code's Dark+. */
+:root {
+    --color-bg: #252526;
+    --color-sidebar-bg: #181818;
+    --color-border: #3c3c3c;
+    --color-text: #d4d4d4;
+    --color-text-on-fill: #fff;
+    --color-muted: #9d9d9d;
+    --color-accent: #007fd4;
+    --color-accent-text: #3794ff;
+    --color-danger-bg: #c42b1c;
+    --color-error-text: #f48771;
+    --color-success-bg: #388a34;
+    --color-primary-bg: #0e639c;
+    --color-secondary-bg: #3a3d41;
+    --color-input-bg: #3c3c3c;
+    --color-list-hover-bg: #2a2d2e;
+    --color-selected-bg: #37373d;
+    --color-editor-bg: #1e1e1e;
+    --color-toolbar-bg: #2d2d2d;
+    --color-cursor: #aeafad;
+    --color-selection: #264f78;
+    /* Colours from VS Code's syntax highlighting, for small touches of colour. */
+    --color-title: #dcdcaa;
+    --color-line-number: #4e8f84;
+    --color-current: #4ec9b0;
+    --color-history: #ce9178;
+    /* VS Code's colour for modified files. */
+    --color-edited: #e2c08d;
+    --color-editor-border: rgb(55 148 255 / 0.4);
+    --font-ui: system-ui, sans-serif;
+    --font-mono: Consolas, "Courier New", monospace;
+    --sidebar-width: 240px;
+    --content-width: 800px;
+    --main-padding-x: 48px;
+    --thread-width: 320px;
+    /* The page reaches under the phone's status bar and notch, so each view's own background
+       fills them; content is kept clear of them by these. */
+    --inset-top: env(safe-area-inset-top, 0px);
+    --inset-right: env(safe-area-inset-right, 0px);
+    --inset-bottom: env(safe-area-inset-bottom, 0px);
+    --inset-left: env(safe-area-inset-left, 0px);
+    color-scheme: dark;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-ui);
+}
+
+:focus-visible {
+    outline: 1px solid var(--color-accent);
+    outline-offset: 1px;
+}
+
+/* Buttons are secondary (grey) unless marked primary (blue) or danger (red). */
+button {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 2px;
+    background: var(--color-secondary-bg);
+    color: var(--color-text);
+    font: inherit;
+    cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+    filter: brightness(1.2);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+button.primary {
+    background: var(--color-primary-bg);
+    color: var(--color-text-on-fill);
+}
+
+button.danger {
+    background: var(--color-danger-bg);
+    color: var(--color-text-on-fill);
+}
+
+input {
+    padding: 6px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 2px;
+    background: var(--color-input-bg);
+    color: var(--color-text);
+    font: inherit;
+}
+
+/* Sidebar and editor are centered together, so wide screens don't pull them apart. */
+.app {
+    display: grid;
+    grid-template-columns:
+        var(--sidebar-width)
+        minmax(0, calc(var(--content-width) + 2 * var(--main-padding-x)));
+    justify-content: center;
+    height: 100vh;
+    /* Excludes mobile browser toolbars where supported. */
+    height: 100dvh;
+}
+
+.sidebar {
+    font-family: var(--font-mono);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px;
+    padding-top: calc(12px + var(--inset-top));
+    padding-bottom: calc(12px + var(--inset-bottom));
+    padding-left: calc(12px + var(--inset-left));
+    overflow-y: auto;
+    background: var(--color-sidebar-bg);
+    border-right: 1px solid var(--color-border);
+}
+
+.mode-switch {
+    display: flex;
+    gap: 4px;
+}
+
+.mode-switch button {
+    flex: 1;
+    border-radius: 4px;
+    background: none;
+}
+
+.mode-switch button:hover:not(.selected) {
+    filter: none;
+    background: var(--color-list-hover-bg);
+}
+
+.mode-switch button.selected {
+    background: var(--color-selected-bg);
+    box-shadow: inset 0 -2px var(--color-accent);
+}
+
+.sidebar-new {
+    width: 100%;
+}
+
+.sidebar-logout {
+    width: 100%;
+    margin-top: auto;
+}
+
+.login-page {
+    display: flex;
+    height: 100vh;
+    height: 100dvh;
+    padding: calc(16px + var(--inset-top)) calc(16px + var(--inset-right))
+             calc(16px + var(--inset-bottom)) calc(16px + var(--inset-left));
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 320px;
+    margin: auto;
+    padding: 32px;
+    background: var(--color-sidebar-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    font-family: var(--font-mono);
+}
+
+.login-icon {
+    width: 56px;
+    height: 56px;
+    align-self: center;
+}
+
+.login-form h1 {
+    margin: 0 0 8px;
+    font-size: 1.3em;
+    text-align: center;
+}
+
+.login-error {
+    margin: 0;
+    color: var(--color-error-text);
+}
+
+.sidebar-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sidebar-list button {
+    width: 100%;
+    padding: 6px 8px;
+    border-radius: 4px;
+    background: none;
+    text-align: left;
+}
+
+.sidebar-list button:hover:not(.selected) {
+    filter: none;
+    background: var(--color-list-hover-bg);
+}
+
+.sidebar-list button.selected {
+    background: var(--color-selected-bg);
+    box-shadow: inset 2px 0 var(--color-accent);
+}
+
+.main {
+    position: relative;
+    display: flex;
+    padding: 24px var(--main-padding-x);
+    padding-top: calc(24px + var(--inset-top));
+    padding-bottom: calc(24px + var(--inset-bottom));
+    padding-right: calc(var(--main-padding-x) + var(--inset-right));
+    /* The editor scrolls on its own, keeping the commit bar in view. */
+    overflow: hidden;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 420px;
+    margin: auto;
+    padding: 40px 48px;
+    border: 1px dashed var(--color-border);
+    border-radius: 8px;
+    font-family: var(--font-mono);
+    text-align: center;
+}
+
+.empty-state-icon {
+    width: 64px;
+    height: 64px;
+}
+
+.empty-state h2 {
+    margin: 4px 0 0;
+    font-size: 1.3em;
+    font-weight: 600;
+}
+
+.empty-state p {
+    margin: 0 0 8px;
+    color: var(--color-muted);
+}
+
+/* Drag handle along the right edge of the editor column, in the padding beside it. */
+.width-handle {
+    position: absolute;
+    top: 0;
+    right: calc(var(--main-padding-x) - 16px);
+    bottom: 0;
+    width: 8px;
+    cursor: ew-resize;
+    touch-action: none;
+}
+
+.width-handle:hover,
+.width-handle:active {
+    background: var(--color-accent);
+    opacity: 0.5;
+}
+
+.poem-editor,
+.project-view {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+}
+
+.title-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.confirm {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.menu-toggle {
+    padding: 2px 8px;
+    background: none;
+    color: var(--color-muted);
+    font-size: 1.5em;
+    line-height: 1;
+}
+
+.menu-toggle:hover:not(:disabled),
+.menu-toggle[aria-expanded="true"] {
+    filter: none;
+    background: var(--color-list-hover-bg);
+    color: var(--color-text);
+}
+
+.menu-popup {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    width: max-content;
+    max-width: min(28em, calc(100vw - 24px));
+    padding: 4px;
+    background: var(--color-toolbar-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.4);
+}
+
+.menu-item {
+    background: none;
+    text-align: left;
+}
+
+.menu-item:hover:not(:disabled) {
+    filter: none;
+    background: var(--color-selected-bg);
+}
+
+.menu-popup .confirm {
+    flex-wrap: wrap;
+    padding: 4px;
+}
+
+.menu-popup:has(> .confirm) > :not(.confirm) {
+    display: none;
+}
+
+.poem-title,
+.project-title {
+    flex: 1;
+    min-width: 0;
+    padding: 0 0 2px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    font-family: var(--font-mono);
+    font-size: 2em;
+    font-weight: 600;
+    color: var(--color-title);
+}
+
+.poem-title:focus-visible,
+.project-title:focus-visible {
+    outline: none;
+    border-bottom-color: var(--color-accent);
+}
+
+.editor-panel,
+.board-panel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid var(--color-editor-border);
+    border-radius: 6px;
+}
+
+.editor-panel:has(.ProseMirror-focused) {
+    border-color: var(--color-accent);
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    padding: 6px 8px;
+    background: var(--color-toolbar-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.toolbar button {
+    padding: 4px 10px;
+}
+
+.format-buttons {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+}
+
+.format-buttons button {
+    min-width: 2em;
+    font-family: var(--font-mono);
+}
+
+.format-bold {
+    font-weight: 700;
+}
+
+.format-italic {
+    font-style: italic;
+}
+
+.format-underline {
+    text-decoration: underline;
+}
+
+.format-buttons button.active {
+    background: var(--color-primary-bg);
+    color: var(--color-text-on-fill);
+}
+
+.version-pager {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.version-pager button:enabled {
+    background: var(--color-primary-bg);
+    color: var(--color-text-on-fill);
+}
+
+.version-label {
+    min-width: 9em;
+    color: var(--color-current);
+    text-align: center;
+}
+
+.version-label.viewing {
+    color: var(--color-history);
+}
+
+.version-label.edited {
+    color: var(--color-edited);
+}
+
+.version-meta {
+    color: var(--color-muted);
+    font-size: 14px;
+}
+
+.commit-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.commit-bar button {
+    /* Wide enough for "Committed!", so the button doesn't resize. */
+    min-width: 7.5em;
+}
+
+.commit-bar button.committed {
+    background: var(--color-success-bg);
+}
+
+.commit-bar button.error {
+    background: var(--color-danger-bg);
+}
+
+.spinner {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: middle;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.commit-message {
+    flex: 1;
+    max-width: 480px;
+}
+
+.editor {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    background: var(--color-editor-bg);
+}
+
+.editor .ProseMirror {
+    min-height: 100%;
+    /* The wide left padding is the line number gutter. */
+    padding: 16px 20px 16px 64px;
+    counter-reset: line;
+    outline: none;
+    caret-color: var(--color-cursor);
+    font-family: var(--font-mono);
+    font-size: 18px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.editor .ProseMirror ::selection {
+    background: var(--color-selection);
+}
+
+/* Each line is a paragraph, so paragraphs get no spacing. */
+.editor .ProseMirror p {
+    position: relative;
+    margin: 0;
+    counter-increment: line;
+}
+
+/* Line numbers, in the gutter. Generated content can't be selected or copied. */
+.editor .ProseMirror p::after {
+    content: counter(line);
+    position: absolute;
+    top: 0;
+    right: calc(100% + 16px);
+    color: var(--color-line-number);
+    font-size: 0.8em;
+    /* Twice the smaller font size equals the text's 1.6 line height, keeping numbers level. */
+    line-height: 2;
+    pointer-events: none;
+    user-select: none;
+}
+
+.editor .ProseMirror p.is-editor-empty:first-child::before {
+    content: attr(data-placeholder);
+    float: left;
+    height: 0;
+    color: var(--color-muted);
+    pointer-events: none;
+}
+
+.back-button {
+    display: none;
+}
+
+/* Narrow screens and phones turned sideways: the poem list and the editor take turns
+   filling the screen. A sideways phone is wide but short, and has a touch screen. */
+@media (max-width: 700px), (max-height: 500px) and (pointer: coarse) {
+    .app {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .app.has-selection .sidebar,
+    .app:not(.has-selection) .main {
+        display: none;
+    }
+
+    /* Safari on iOS colours its status bar from a fixed element at the top of the screen,
+       and blurs the page there when there is none. */
+    .sidebar,
+    .main {
+        position: fixed;
+        inset: 0;
+    }
+
+    .sidebar {
+        padding-right: calc(12px + var(--inset-right));
+        border-right: none;
+    }
+
+    .main {
+        background: var(--color-bg);
+        flex-direction: column;
+        gap: 12px;
+        padding: calc(12px + var(--inset-top)) calc(12px + var(--inset-right))
+                 calc(12px + var(--inset-bottom)) calc(12px + var(--inset-left));
+    }
+
+    .back-button {
+        display: block;
+        align-self: flex-start;
+        background: var(--color-primary-bg);
+        color: var(--color-text-on-fill);
+    }
+
+    .width-handle {
+        display: none;
+    }
+
+    .poem-editor,
+    .project-view {
+        gap: 12px;
+        min-height: 0;
+        flex: 1;
+    }
+
+    .title-row {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .poem-title,
+    .project-title {
+        font-size: 1.5em;
+    }
+
+    .confirm {
+        flex-wrap: wrap;
+        flex-shrink: 1;
+    }
+
+    .toolbar {
+        gap: 8px;
+    }
+
+    .version-label {
+        min-width: 0;
+    }
+
+    .commit-message {
+        min-width: 0;
+    }
+
+    .editor .ProseMirror {
+        padding: 12px 12px 12px 48px;
+        font-size: 16px;
+    }
+}
+
+/* Phones turned sideways are short, so the back button shares a row with the title. The
+   editor's parts are laid out on the main area's grid directly, to line the two up. */
+@media (max-height: 500px) and (pointer: coarse) {
+    .main {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        align-items: center;
+    }
+
+    .poem-editor,
+    .project-view {
+        display: contents;
+    }
+
+    .back-button {
+        align-self: center;
+    }
+
+    .editor-panel,
+    .board-panel,
+    .commit-bar {
+        grid-column: 1 / -1;
+    }
+
+    .editor-panel,
+    .board-panel {
+        align-self: stretch;
+    }
+}
+
+/* Prose: a board of plot threads, read top to bottom. */
+/* Thread titles, edited in place. */
+.thread-title {
+    flex: 1;
+    min-width: 0;
+    padding: 0 0 2px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--color-title);
+}
+
+.thread-title {
+    font-size: 1.1em;
+}
+
+.thread-title:focus-visible {
+    outline: none;
+    border-bottom-color: var(--color-accent);
+}
+
+.board {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow-x: auto;
+}
+
+/* Each thread scrolls on its own, under a title that stays put. */
+.thread {
+    flex: 0 0 var(--thread-width);
+    overflow-y: auto;
+    border-right: 1px solid var(--color-border);
+}
+
+.thread-header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: var(--color-toolbar-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.nodes {
+    display: flex;
+    flex-direction: column;
+    padding: 0 16px 16px;
+}
+
+.node {
+    overflow: hidden;
+    background: var(--color-editor-bg);
+    border: 1px solid var(--color-editor-border);
+    border-radius: 6px;
+}
+
+.node:focus-within {
+    border-color: var(--color-accent);
+}
+
+.node-body {
+    display: block;
+    width: 100%;
+    min-height: 4lh;
+    padding: 10px 12px;
+    border: none;
+    background: none;
+    color: inherit;
+    caret-color: var(--color-cursor);
+    font-family: var(--font-mono);
+    font-size: 15px;
+    line-height: 1.6;
+    resize: none;
+    field-sizing: content;
+    outline: none;
+}
+
+.node-body::selection {
+    background: var(--color-selection);
+}
+
+/* With a mouse, shown only for the node being worked on, and while a deletion is being
+   confirmed. */
+.node-actions {
+    display: none;
+    justify-content: flex-end;
+    padding: 0 8px 8px;
+}
+
+.node:hover .node-actions,
+.node:focus-within .node-actions,
+.node-actions:has(.confirm) {
+    display: flex;
+}
+
+/* Touch screens have no hover, and tapping a button may not focus it, so the actions
+   are always shown there. */
+@media (hover: none) {
+    .node-actions {
+        display: flex;
+    }
+}
+
+.thread-header .confirm,
+.node-actions .confirm {
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    font-size: 0.9em;
+}
+
+.delete-button,
+.thread-header .confirm button,
+.node-actions .confirm button {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    font-size: 0.85em;
+}
+
+.link {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 44px;
+}
+
+.link.connects::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 2px;
+    transform: translateX(-50%);
+    background: var(--color-line-number);
+}
+
+.insert-button {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border-radius: 50%;
+    font-family: var(--font-mono);
+    line-height: 1;
+}
+
+.new-thread {
+    flex: 0 0 auto;
+    padding: 10px 16px;
+}
+
+/* Phones in portrait show one thread at a time, paged sideways. */
+@media (orientation: portrait) and (max-width: 700px) {
+    .board {
+        scroll-snap-type: x mandatory;
+    }
+
+    .thread,
+    .new-thread {
+        flex-basis: 100%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+    }
+}

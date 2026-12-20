@@ -1,0 +1,8 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Bash fails on CRLF, including Git Bash on Windows.
+*.sh text eol=lf
+
+# Copied onto the Linux server.
+deploy/* text eol=lf

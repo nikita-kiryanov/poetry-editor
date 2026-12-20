@@ -1,0 +1,6 @@
+-- SCHEMA: poetry
+
+-- DROP SCHEMA IF EXISTS poetry ;
+
+CREATE SCHEMA IF NOT EXISTS poetry
+    AUTHORIZATION postgres;
